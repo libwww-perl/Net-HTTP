@@ -5,6 +5,7 @@ requires "Carp" => "0";
 requires "Compress::Raw::Zlib" => "0";
 requires "IO::Socket::INET" => "0";
 requires "IO::Uncompress::Gunzip" => "0";
+requires "Time::HiRes" => "0";
 requires "URI" => "0";
 requires "base" => "0";
 requires "perl" => "5.006002";

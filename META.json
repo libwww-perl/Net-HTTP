@@ -47,6 +47,7 @@
             "Compress::Raw::Zlib" : "0",
             "IO::Socket::INET" : "0",
             "IO::Uncompress::Gunzip" : "0",
+            "Time::HiRes" : "0",
             "URI" : "0",
             "base" : "0",
             "perl" : "5.006002",

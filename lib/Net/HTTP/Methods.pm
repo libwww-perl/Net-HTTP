@@ -2,6 +2,7 @@ package Net::HTTP::Methods;
 our $VERSION = '6.25';
 use strict;
 use warnings;
+use Time::HiRes ();
 use URI;
 
 my $CRLF = "\015\012";    # "\r\n" is not portable
@@ -327,14 +328,16 @@ sub can_read {
 SELECT:
     {
         my $before;
-        $before = time if $timeout;
+        $before = Time::HiRes::time() if $timeout;
         my $nfound = select( $fbits, undef, undef, $timeout );
         if ( $nfound < 0 ) {
             if ( $!{EINTR} || $!{EAGAIN} || $!{EWOULDBLOCK} ) {
 
                 # don't really think EAGAIN/EWOULDBLOCK can happen here
                 if ($timeout) {
-                    $timeout -= time - $before;
+
+                    # Keep the fractional timeout across interrupted selects.
+                    $timeout -= Time::HiRes::time() - $before;
                     $timeout = 0 if $timeout < 0;
                 }
                 redo SELECT;
